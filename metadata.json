@@ -1,0 +1,6 @@
+{
+  "name": "FORM & FIT — Men's Wear | Try the Look",
+  "description": "FORM & FIT MEN'S WEAR showcase in Tiruppur. Explore the interactive Try the Look 3D runway, the store collection gallery, styling inspiration, and visit details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
