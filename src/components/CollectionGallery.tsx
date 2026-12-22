@@ -14,6 +14,7 @@ export function CollectionGallery() {
   const helixWrapRef = useRef<HTMLDivElement | null>(null);
   const itemRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   // Scroll-linked helix rotation (respects prefers-reduced-motion)
   useEffect(() => {
@@ -273,6 +274,16 @@ export function CollectionGallery() {
           aria-label={activeImage.alt}
           onClick={(e) => {
             if (e.target === e.currentTarget) closeLightbox();
+          }}
+          onTouchStart={(e) => {
+            touchStartX.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartX.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+            const dx = endX - touchStartX.current;
+            if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+            touchStartX.current = null;
           }}
         >
           <div className="mb-4 flex w-full max-w-[1040px] items-center justify-between">

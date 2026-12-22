@@ -3,6 +3,7 @@ export interface BrandInfo {
   descriptor: string;
   tagline: string;
   logoUrl: string;
+  storeExteriorUrl: string;
   rating: string;
   reviewCount: number;
   address: string;
@@ -10,6 +11,7 @@ export interface BrandInfo {
   phoneDisplay: string;
   phoneHref: string;
   whatsappUrl: string;
+  whatsappGroupUrl: string;
   instagramUrl: string;
   mapsUrl: string;
   hoursLabel: string;
@@ -23,16 +25,18 @@ export const BRAND: BrandInfo = {
   descriptor: "MEN'S WEAR",
   tagline: 'PERFECT STYLE FOR EVERY MAN',
   logoUrl: '/assets/aistudio/logo_53114909.jpeg',
+  storeExteriorUrl: '/assets/aistudio/unnamed_f5b1c8a9.jpg',
   rating: '4.7',
   reviewCount: 18,
   address:
-    '39CC+CV2, Dharapuram Main Rd, L S G Nagar, K Chettipalayam, Tiruppur, Tamil Nadu 641604, India',
+    '39CC+CV2, Dharapuram Main Road, L S G Nagar, K Chettipalayam, Tiruppur, Tamil Nadu – 641604, India',
   secondaryLocation: 'Located in AVM Studio & Video',
   phoneDisplay: '073588 02188',
   phoneHref: 'tel:+917358802188',
   whatsappUrl: 'https://wa.me/917358802188',
+  whatsappGroupUrl: 'https://chat.whatsapp.com/FwOo0pi1M632VKgQOSlKTf?mode=gi_t',
   instagramUrl: 'https://www.instagram.com/form_and__fit?bqrl=c2ZocnNiOWx6dmgw',
-  mapsUrl: 'https://maps.app.goo.gl/q7mmR3zy6KTf6aA28?g_st=ac',
+  mapsUrl: 'https://maps.app.goo.gl/UVxwV2DiFdWT6BrF9',
   hoursLabel: '10:00 AM – 10:30 PM',
   hoursNote: 'Hours may differ on holidays.',
   services: "On-site services · Men's clothing",
@@ -395,11 +399,30 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
   },
 ];
 
+export type DiscoveryCategory =
+  | 'All'
+  | 'Outfit Sets'
+  | 'Solid Shirts'
+  | 'Printed & Embroidered'
+  | 'Trousers'
+  | 'Half-Zip & Traditional';
+
+export const DISCOVERY_CATEGORIES: DiscoveryCategory[] = [
+  'All',
+  'Outfit Sets',
+  'Solid Shirts',
+  'Printed & Embroidered',
+  'Trousers',
+  'Half-Zip & Traditional',
+];
+
 export interface CollectionImage {
   id: number;
   src: string;
   alt: string;
   label: string;
+  categories: Exclude<DiscoveryCategory, 'All'>[];
+  fabricNote: string;
   aspect: 'portrait' | 'square' | 'tall';
 }
 
@@ -407,128 +430,242 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
   {
     id: 1,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.33_PM_cafaee01.jpeg',
-    alt: 'FORM & FIT clothing collection image 01',
-    label: 'Look Archive 01',
+    alt: 'White button-down shirt paired with olive drawstring trousers',
+    label: 'Ivory Shirt & Olive Trousers',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Crisp white weave balanced with earth-tone drawstring trousers.',
     aspect: 'portrait',
   },
   {
     id: 2,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.34_PM_0c099377.jpeg',
-    alt: 'FORM & FIT clothing collection image 02',
-    label: 'Look Archive 02',
+    alt: 'Black button-down shirt paired with sage green drawstring trousers',
+    label: 'Obsidian Shirt & Sage Trousers',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Relaxed black collar styled over muted sage utility pants.',
     aspect: 'square',
   },
   {
     id: 3,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.35_PM_436343d1.jpeg',
-    alt: 'FORM & FIT clothing collection image 03',
-    label: 'Look Archive 03',
+    alt: 'Espresso brown long-sleeve shirt paired with cream denim',
+    label: 'Espresso Shirt & Cream Denim',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Deep chocolate tone paired with warm off-white denim.',
     aspect: 'portrait',
   },
   {
     id: 4,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.35_PM__1__2e707c63.jpeg',
-    alt: 'FORM & FIT clothing collection image 04',
-    label: 'Look Archive 04',
+    alt: 'Deep navy long-sleeve shirt paired with cream denim',
+    label: 'Midnight Navy & Cream Denim',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Dark structured button-down contrasted with clean ivory denim.',
     aspect: 'tall',
   },
   {
     id: 5,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.36_PM_2225b1f3.jpeg',
-    alt: 'FORM & FIT clothing collection image 05',
-    label: 'Look Archive 05',
+    alt: 'Pleated tailored trousers in brown, cream, and dark charcoal',
+    label: 'Pleated Trousers Trio',
+    categories: ['Trousers'],
+    fabricNote: 'Front-pleated tailored silhouettes across warm earth and ivory neutrals.',
     aspect: 'square',
   },
   {
     id: 6,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.37_PM_0fbcb83e.jpeg',
-    alt: 'FORM & FIT clothing collection image 06',
-    label: 'Look Archive 06',
+    alt: 'Maroon floral-embroidered shirt paired with beige drawstring trousers',
+    label: 'Wine Embroidered Set',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Delicate botanical chest embroidery on rich maroon with sand trousers.',
     aspect: 'portrait',
   },
   {
     id: 7,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.38_PM_35d82df6.jpeg',
-    alt: 'FORM & FIT clothing collection image 07',
-    label: 'Look Archive 07',
+    alt: 'Striped script graphic shirt paired with mid-wash blue denim',
+    label: 'Striped Edit & Blue Denim',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Vertical pinstriped statement shirt over classic washed denim.',
     aspect: 'portrait',
   },
   {
     id: 8,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.38_PM__1__3d37e99f.jpeg',
-    alt: 'FORM & FIT clothing collection image 08',
-    label: 'Look Archive 08',
+    alt: 'Light blue windowpane check shirt paired with ivory denim',
+    label: 'Sky Check & Ivory Denim',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Soft woven blue-and-cream check paired with bright off-white bottoms.',
     aspect: 'tall',
   },
   {
     id: 9,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.39_PM_6450f960.jpeg',
-    alt: 'FORM & FIT clothing collection image 09',
-    label: 'Look Archive 09',
+    alt: 'Ivory and navy botanical scenic printed long-sleeve shirt',
+    label: 'Indigo Scenic Print Shirt',
+    categories: ['Printed & Embroidered'],
+    fabricNote: 'All-over indigo illustration finished with a geometric border hem.',
     aspect: 'square',
   },
   {
     id: 10,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.40_PM_d3f931b9.jpeg',
-    alt: 'FORM & FIT clothing collection image 10',
-    label: 'Look Archive 10',
+    alt: 'Half-zip collared sweatshirts in red, black, and white',
+    label: 'Motorsport Half-Zip Trio',
+    categories: ['Half-Zip & Traditional'],
+    fabricNote: 'Structured zip-collar pullovers shown in crimson, black, and ivory.',
     aspect: 'portrait',
   },
   {
     id: 11,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.41_PM_6321af82.jpeg',
-    alt: 'FORM & FIT clothing collection image 11',
-    label: 'Look Archive 11',
+    alt: 'Black paisley border shirt paired with white tailored trousers and black boots',
+    label: 'Noir Paisley Evening Edit',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Botanical border detail balanced with crisp white side-adjuster trousers.',
     aspect: 'square',
   },
   {
     id: 12,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.41_PM__1__36323060.jpeg',
-    alt: 'FORM & FIT clothing collection image 12',
-    label: 'Look Archive 12',
+    alt: 'Dark brown button-down shirt paired with white and gold-border veshti',
+    label: 'Festive Brown & Gold Veshti',
+    categories: ['Half-Zip & Traditional', 'Solid Shirts'],
+    fabricNote: 'Rich espresso shirt styled with a traditional gold-bordered white veshti.',
     aspect: 'portrait',
   },
   {
     id: 13,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.42_PM_cf73ee87.jpeg',
-    alt: 'FORM & FIT clothing collection image 13',
-    label: 'Look Archive 13',
+    alt: 'Black shirt with gold ginkgo leaf print, beige tailored trousers, and loafers',
+    label: 'Gold Ginkgo Evening Look',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Metallic gold motif over matte black paired with sand tailored trousers.',
     aspect: 'tall',
   },
   {
     id: 14,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.43_PM_add45656.jpeg',
-    alt: 'FORM & FIT clothing collection image 14',
-    label: 'Look Archive 14',
+    alt: 'Black corduroy textured shirt paired with white drawstring trousers',
+    label: 'Corduroy Noir & White',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Fine-ribbed dark texture contrasting softly with pure white trousers.',
     aspect: 'portrait',
   },
   {
     id: 15,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.44_PM_82ee75e7.jpeg',
-    alt: 'FORM & FIT clothing collection image 15',
-    label: 'Look Archive 15',
+    alt: 'Earth-tone abstract marble printed shirt with white pleated trousers and black boots',
+    label: 'Marble Earth & Ivory Set',
+    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    fabricNote: 'Fluid bronze-and-onyx pattern grounded by crisp wide pleated trousers.',
     aspect: 'square',
   },
   {
     id: 16,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.44_PM__1__5cae2024.jpeg',
-    alt: 'FORM & FIT clothing collection image 16',
-    label: 'Look Archive 16',
+    alt: 'Royal blue button-down shirt paired with ivory denim',
+    label: 'Cobalt Shirt & Ivory Denim',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Sharp royal-blue oxford paired with clean off-white five-pocket denim.',
     aspect: 'portrait',
   },
   {
     id: 17,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.45_PM_bd8c47c7.jpeg',
-    alt: 'FORM & FIT clothing collection image 17',
-    label: 'Look Archive 17',
+    alt: 'Deep burgundy button-down shirt paired with off-white drawstring trousers',
+    label: 'Burgundy & Chalk Trousers',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Saturated oxblood collar paired effortlessly with light linen-weave pants.',
     aspect: 'square',
   },
   {
     id: 18,
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.46_PM_b27b18dc.jpeg',
-    alt: 'FORM & FIT clothing collection image 18',
-    label: 'Look Archive 18',
+    alt: 'Classic black button-down shirt paired with white drawstring trousers',
+    label: 'Monochrome Black & White',
+    categories: ['Outfit Sets', 'Solid Shirts'],
+    fabricNote: 'Timeless black-and-white contrast tailored for sharp everyday poise.',
     aspect: 'portrait',
+  },
+];
+
+export interface EditorialStory {
+  id: string;
+  chapter: string;
+  title: string;
+  excerpt: string;
+  imageId: number;
+  tag: string;
+}
+
+export const EDITORIAL_STORIES: EditorialStory[] = [
+  {
+    id: 'evening-contrast',
+    chapter: 'Story 01',
+    title: 'After-Hours Gold & Obsidian',
+    excerpt:
+      'Matte black shirts illuminated with delicate gold leaf and paisley border work prove restraint still commands the room when paired with light tailored trousers.',
+    imageId: 13,
+    tag: 'Evening Edit',
+  },
+  {
+    id: 'festive-heritage',
+    chapter: 'Story 02',
+    title: 'Rooted in Tiruppur Tradition',
+    excerpt:
+      'Deep espresso weaves bring a contemporary silhouette to the classic gold-bordered white veshti — balanced for family celebrations and festive mornings.',
+    imageId: 12,
+    tag: 'Festive Dressing',
+  },
+  {
+    id: 'monochrome-precision',
+    chapter: 'Story 03',
+    title: 'Sharp Light, Grounded Neutrals',
+    excerpt:
+      'From crisp ivory denim to front-pleated sand and chocolate trousers, light bottoms anchor bold button-downs into effortless warm-weather pairings.',
+    imageId: 5,
+    tag: 'Tailoring Study',
+  },
+];
+
+export interface FeaturedCollectionCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageId: number;
+  category: Exclude<DiscoveryCategory, 'All'>;
+}
+
+export const FEATURED_COLLECTIONS: FeaturedCollectionCard[] = [
+  {
+    id: 'evening-prints',
+    title: 'Statement Prints',
+    subtitle: 'Botanical, paisley, and metallic accents',
+    imageId: 11,
+    category: 'Printed & Embroidered',
+  },
+  {
+    id: 'classic-solids',
+    title: 'Essential Solids',
+    subtitle: 'Sharp button-downs in monochrome and earth tones',
+    imageId: 18,
+    category: 'Solid Shirts',
+  },
+  {
+    id: 'tailored-bottoms',
+    title: 'Pleated Trousers',
+    subtitle: 'Structured warm-neutral foundations',
+    imageId: 5,
+    category: 'Trousers',
+  },
+  {
+    id: 'festive-casual',
+    title: 'Half-Zip & Festive',
+    subtitle: 'Weekend pullovers and traditional veshti pairings',
+    imageId: 10,
+    category: 'Half-Zip & Traditional',
   },
 ];
 

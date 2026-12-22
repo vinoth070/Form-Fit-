@@ -1,47 +1,128 @@
+import { MapPin, Users } from 'lucide-react';
 import { BRAND } from '../data/brand';
+import { InstagramGlyph, WhatsAppGlyph } from './Header';
 
 export function Footer() {
   return (
-    <footer className="border-t border-[rgba(243,237,226,0.12)] bg-[#080809] py-12">
-      <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-6 px-6 sm:px-10 md:flex-row md:items-center lg:px-14">
-        <div className="flex items-center gap-3.5">
-          <span className="h-9 w-9 overflow-hidden rounded-full border border-[rgba(216,195,154,0.28)] bg-black">
-            <img
-              src={BRAND.logoUrl}
-              alt={`${BRAND.name} mark`}
-              className="h-full w-full scale-[1.07] object-cover object-center"
-              referrerPolicy="no-referrer"
-            />
-          </span>
+    <footer className="border-t border-[rgba(216,195,154,0.18)] bg-[#060607] py-16 sm:py-20">
+      <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-14">
+        <div className="grid grid-cols-1 gap-12 border-b border-[rgba(243,237,226,0.1)] pb-14 lg:grid-cols-[1.2fr_1fr_1fr]">
+          {/* Brand Column */}
           <div>
-            <p className="m-0 font-display text-[18px] tracking-[0.12em] text-[#f3ede2]">
-              {BRAND.name}
+            <div className="flex items-center gap-4">
+              <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-[rgba(216,195,154,0.34)] bg-black">
+                <img
+                  src={BRAND.logoUrl}
+                  alt={`${BRAND.name} mark`}
+                  className="h-full w-full scale-[1.07] object-cover object-center"
+                  referrerPolicy="no-referrer"
+                />
+              </span>
+              <div>
+                <p className="m-0 font-display text-[22px] tracking-[0.12em] text-[#f3ede2]">
+                  {BRAND.name} — {BRAND.descriptor}
+                </p>
+                <p className="m-0 mt-1 text-[10px] font-medium uppercase tracking-[0.26em] text-[#d8c39a]">
+                  {BRAND.tagline}
+                </p>
+              </div>
+            </div>
+            <p className="mt-6 max-w-[44ch] text-[13.5px] leading-relaxed text-[#a69e90]">
+              {BRAND.address} ({BRAND.secondaryLocation}). Open daily {BRAND.hoursLabel}.{' '}
+              {BRAND.hoursNote}
             </p>
-            <p className="m-0 text-[10px] tracking-[0.2em] text-[#a69e90]">{BRAND.tagline}</p>
+          </div>
+
+          {/* Navigation Column */}
+          <div>
+            <p className="m-0 text-[10px] font-medium uppercase tracking-[0.22em] text-[#d8c39a]">
+              Explore
+            </p>
+            <nav
+              aria-label="Footer navigation"
+              className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] text-[#c7c0b3]"
+            >
+              <a href="#home" className="transition-colors hover:text-[#d8c39a]">
+                Home
+              </a>
+              <a href="#runway" className="transition-colors hover:text-[#d8c39a]">
+                Runway
+              </a>
+              <a href="#collections" className="transition-colors hover:text-[#d8c39a]">
+                Collections
+              </a>
+              <a href="#accessories" className="transition-colors hover:text-[#d8c39a]">
+                Accessories
+              </a>
+              <a href="#about" className="transition-colors hover:text-[#d8c39a]">
+                About
+              </a>
+              <a href="#visit" className="transition-colors hover:text-[#d8c39a]">
+                Store Location
+              </a>
+              <a href="#contact" className="transition-colors hover:text-[#d8c39a]">
+                Contact
+              </a>
+              <a href="#install-app" className="transition-colors hover:text-[#d8c39a]">
+                Install App
+              </a>
+            </nav>
+          </div>
+
+          {/* Social & Community Column */}
+          <div>
+            <p className="m-0 text-[10px] font-medium uppercase tracking-[0.22em] text-[#d8c39a]">
+              Connect
+            </p>
+            <div className="mt-5 flex flex-col gap-3 text-[13px] text-[#c7c0b3]">
+              <a
+                href={BRAND.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d8c39a]"
+              >
+                <InstagramGlyph size={16} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={BRAND.whatsappGroupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d8c39a]"
+              >
+                <Users size={16} strokeWidth={1.7} aria-hidden="true" />
+                <span>WhatsApp Group</span>
+              </a>
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d8c39a]"
+              >
+                <WhatsAppGlyph size={16} />
+                <span>Direct WhatsApp ({BRAND.phoneDisplay})</span>
+              </a>
+              <a
+                href={BRAND.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 transition-colors hover:text-[#d8c39a]"
+              >
+                <MapPin size={16} strokeWidth={1.7} aria-hidden="true" />
+                <span>Google Maps Directions</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-6 text-[12px] tracking-[0.06em] text-[#a69e90]">
-          <a href="#runway" className="transition-colors hover:text-[#d8c39a]">
-            Runway
-          </a>
-          <a href="#collections" className="transition-colors hover:text-[#d8c39a]">
-            Collections
-          </a>
-          <a href="#accessories" className="transition-colors hover:text-[#d8c39a]">
-            Accessories
-          </a>
-          <a href="#about" className="transition-colors hover:text-[#d8c39a]">
-            About
-          </a>
-          <a href="#visit" className="transition-colors hover:text-[#d8c39a]">
-            Visit Us
-          </a>
-        </nav>
-
-        <p className="m-0 text-[12px] text-[#a69e90]">
-          © {new Date().getFullYear()} {BRAND.name} {BRAND.descriptor}
-        </p>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 text-[12px] text-[#a69e90] sm:flex-row sm:items-center">
+          <p className="m-0">
+            © {new Date().getFullYear()} {BRAND.name} — {BRAND.descriptor}. All rights reserved.
+          </p>
+          <p className="m-0 uppercase tracking-[0.18em] text-[#7f786b]">
+            In-Store Men&apos;s Wear Showcase
+          </p>
+        </div>
       </div>
     </footer>
   );

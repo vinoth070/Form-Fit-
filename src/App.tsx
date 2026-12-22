@@ -1,24 +1,35 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AccessoriesSection } from './components/AccessoriesSection';
+import { AppInstallSection } from './components/AppInstallSection';
 import { CollectionGallery } from './components/CollectionGallery';
+import { ContactSection } from './components/ContactSection';
+import { DesktopCursorAccent } from './components/DesktopCursorAccent';
+import { EditorialShowcaseSection } from './components/EditorialShowcaseSection';
+import { FashionDiscoverySection } from './components/FashionDiscoverySection';
+import { FeaturedCollections } from './components/FeaturedCollections';
+import { FloatingActions } from './components/FloatingActions';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { IntroOverlay } from './components/IntroOverlay';
+import { HorizontalArrivals } from './components/HorizontalArrivals';
+import { hasIntroPlayedThisSession, IntroOverlay } from './components/IntroOverlay';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PieceDetailModal } from './components/PieceDetailModal';
 import { RunwaySectionHost } from './components/RunwaySectionHost';
+import { StoreExperienceSection } from './components/StoreExperienceSection';
+import { TypographicStory } from './components/TypographicStory';
 import { VisitSection } from './components/VisitSection';
-import type { RunwayPiece } from './data/brand';
+import type { DiscoveryCategory, RunwayPiece } from './data/brand';
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState<boolean>(() => hasIntroPlayedThisSession());
   const [selectedPiece, setSelectedPiece] = useState<RunwayPiece | null>(null);
+  const [activeCategory, setActiveCategory] = useState<DiscoveryCategory>('All');
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
   }, []);
 
-  // Lock body scroll briefly while intro overlay is active
   useEffect(() => {
     if (!introDone) {
       document.body.style.overflow = 'hidden';
@@ -43,14 +54,29 @@ export default function App() {
 
         <main>
           <RunwaySectionHost onSelectPiece={setSelectedPiece} />
+          <TypographicStory />
+          <FeaturedCollections onSelectCategory={setActiveCategory} />
+          <FashionDiscoverySection
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+          />
           <CollectionGallery />
+          <HorizontalArrivals />
+          <EditorialShowcaseSection />
           <AccessoriesSection />
           <AboutSection />
+          <StoreExperienceSection />
           <VisitSection />
+          <ContactSection />
+          <AppInstallSection />
         </main>
 
         <Footer />
       </div>
+
+      {introDone && <FloatingActions />}
+      {introDone && <DesktopCursorAccent />}
+      <OfflineIndicator />
 
       <PieceDetailModal
         piece={selectedPiece}

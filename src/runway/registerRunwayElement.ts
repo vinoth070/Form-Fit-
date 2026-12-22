@@ -465,16 +465,19 @@ class RunwaySection extends HTMLElement implements RunwayElementApi {
       const zDepth = R * (1 - Math.cos(phi));
       const persp = P / (P + zDepth);
       const sl = Math.abs(phi) / STEP;
-      const scale = persp * (1 + (this.fs - 1) * clamp(1 - sl, 0, 1));
+      const focusT = clamp(1 - sl, 0, 1);
+      const smoothFocus = focusT * focusT * (3 - 2 * focusT);
+      const scale = persp * (1 + (this.fs - 1) * smoothFocus);
       const x = cx + R * Math.sin(phi) * persp;
       const feet = horizon + (floor - horizon) * persp;
       const bottom = H - feet;
       const blur = useBlur
         ? sl <= 1
-          ? 1.8 * sl
-          : Math.min(1.8 + (sl - 1) * 2, 6.5)
+          ? 1.65 * Math.pow(sl, 1.15)
+          : Math.min(1.65 + (sl - 1) * 2, 6.2)
         : 0;
-      let opacity = clamp((Math.cos(phi) + 0.55) / 0.3, 0, 1);
+      const rawOp = clamp((Math.cos(phi) + 0.58) / 0.36, 0, 1);
+      let opacity = rawOp * rawOp * (3 - 2 * rawOp);
 
       if (this.still && sl < 0.02) {
         opacity = 0;
