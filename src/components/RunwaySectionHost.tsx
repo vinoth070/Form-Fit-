@@ -1,4 +1,4 @@
-import { ArrowRight, Eye } from 'lucide-react';
+import { ArrowRight, Eye, Ruler } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 import { RUNWAY_LOOKS, type RunwayPiece } from '../data/brand';
 import {
@@ -13,6 +13,7 @@ import {
 
 interface RunwaySectionHostProps {
   onSelectPiece: (piece: RunwayPiece) => void;
+  onOpenSizeGuide: () => void;
 }
 
 const LIGHTING_PRESETS: Array<{ id: LightingPreset; label: string }> = [
@@ -21,7 +22,10 @@ const LIGHTING_PRESETS: Array<{ id: LightingPreset; label: string }> = [
   { id: 'atelier', label: 'Atelier' },
 ];
 
-export function RunwaySectionHost({ onSelectPiece }: RunwaySectionHostProps) {
+export function RunwaySectionHost({
+  onSelectPiece,
+  onOpenSizeGuide,
+}: RunwaySectionHostProps) {
   const runwayRef = useRef<HTMLElement | null>(null);
   const webglMountRef = useRef<HTMLDivElement | null>(null);
   const backdropRef = useRef<RunwayBackdropController | null>(null);
@@ -283,28 +287,6 @@ export function RunwaySectionHost({ onSelectPiece }: RunwaySectionHostProps) {
                               aria-label={`View look: ${look.name}`}
                               tabIndex={look.index === 0 ? 0 : -1}
                             />
-                            <div className="rw__pins">
-                              {look.pieces.map((piece) => (
-                                <button
-                                  key={piece.pinNumber}
-                                  type="button"
-                                  className="rw__pin"
-                                  data-rw-pin={piece.pinNumber}
-                                  data-tip={piece.name}
-                                  style={
-                                    {
-                                      left: piece.pinLeft,
-                                      top: piece.pinTop,
-                                      '--pi': piece.pinNumber,
-                                    } as React.CSSProperties
-                                  }
-                                  aria-label={`${piece.pinNumber}: ${piece.name}`}
-                                  tabIndex={-1}
-                                >
-                                  <span className="rw__pin-dot">{piece.pinNumber}</span>
-                                </button>
-                              ))}
-                            </div>
                           </div>
                         </div>
                       </div>
@@ -443,7 +425,7 @@ export function RunwaySectionHost({ onSelectPiece }: RunwaySectionHostProps) {
                     </svg>
                   </button>
                 </div>
-                <p className="rw__lb-hint">Tap a numbered pin for piece details</p>
+                <p className="rw__lb-hint">Outfit breakdown — tap any piece for details</p>
               </div>
             </div>
 
@@ -500,7 +482,6 @@ export function RunwaySectionHost({ onSelectPiece }: RunwaySectionHostProps) {
                               alt=""
                               referrerPolicy="no-referrer"
                             />
-                            <span className="rw__num">{piece.pinNumber}</span>
                           </button>
 
                           <div className="rw__info">
@@ -528,10 +509,20 @@ export function RunwaySectionHost({ onSelectPiece }: RunwaySectionHostProps) {
                         {look.editorialNote} Browse styling pieces in person at FORM &amp; FIT,
                         Tiruppur.
                       </p>
-                      <a href="#collections" className="rw__explore-link">
-                        <span>Explore the collection</span>
-                        <ArrowRight size={15} strokeWidth={1.5} />
-                      </a>
+                      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                        <a href="#collections" className="rw__explore-link">
+                          <span>Explore the collection</span>
+                          <ArrowRight size={15} strokeWidth={1.5} />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={onOpenSizeGuide}
+                          className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 text-[12px] font-medium tracking-[0.06em] text-[#d8c39a] transition-opacity hover:opacity-80"
+                        >
+                          <Ruler size={14} strokeWidth={1.6} aria-hidden="true" />
+                          <span>Size &amp; Fit Guide</span>
+                        </button>
+                      </div>
                     </div>
 
                     <template data-rw-pieces-text>{look.piecesLabel}</template>

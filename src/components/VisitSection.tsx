@@ -2,10 +2,68 @@ import { ExternalLink, MapPin, Star, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BRAND, DAYS_OF_WEEK } from '../data/brand';
 
+function getTodayName(): string {
+  // JS getDay(): 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+  const jsDay = new Date().getDay();
+  const idx = (jsDay + 6) % 7;
+  return DAYS_OF_WEEK[idx] ?? 'Monday';
+}
+
+function isWithinStandardHours(date: Date): boolean {
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  // 10:00 AM (600) – 10:30 PM (1350)
+  return minutes >= 600 && minutes < 1350;
+}
+
 export function VisitSection() {
-  const [selectedDay, setSelectedDay] = useState<string>('Monday');
+  const [today, setToday] = useState<string>(() => getTodayName());
+  const [selectedDay, setSelectedDay] = useState<string>(() => getTodayName());
+  const [isOpenNow, setIsOpenNow] = useState<boolean>(() => isWithinStandardHours(new Date()));
   const [exteriorOpen, setExteriorOpen] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Auto-refresh today highlight right after midnight and update open status each minute
+  useEffect(() => {
+    let midnightTimer = 0;
+
+    const scheduleMidnightUpdate = () => {
+      const now = new Date();
+      const nextMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0,
+        0,
+        2
+      );
+      const delay = Math.max(1000, nextMidnight.getTime() - now.getTime());
+      midnightTimer = window.setTimeout(() => {
+        const nextToday = getTodayName();
+        setToday(nextToday);
+        setSelectedDay(nextToday);
+        setIsOpenNow(isWithinStandardHours(new Date()));
+        scheduleMidnightUpdate();
+      }, delay);
+    };
+
+    scheduleMidnightUpdate();
+    const minuteInterval = window.setInterval(() => {
+      setIsOpenNow(isWithinStandardHours(new Date()));
+      const currentDay = getTodayName();
+      setToday((prev) => {
+        if (prev !== currentDay) {
+          setSelectedDay(currentDay);
+          return currentDay;
+        }
+        return prev;
+      });
+    }, 60_000);
+
+    return () => {
+      window.clearTimeout(midnightTimer);
+      window.clearInterval(minuteInterval);
+    };
+  }, []);
 
   useEffect(() => {
     if (!exteriorOpen) return;
@@ -113,13 +171,18 @@ export function VisitSection() {
 
             {/* Interactive Standard Opening Hours Panel */}
             <div className="border-t border-[rgba(243,237,226,0.12)] pt-7">
-              <div className="flex items-baseline justify-between gap-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-4">
                 <div>
                   <p className="m-0 text-[10px] font-medium uppercase tracking-[0.2em] text-[#d8c39a]">
                     Standard Opening Hours
                   </p>
                   <p className="mt-1 text-[13px] text-[#a69e90]">
-                    Select a day to inspect hours.
+                    Today ({today}):{' '}
+                    <span className={isOpenNow ? 'font-medium text-[#d8c39a]' : 'text-[#f3ede2]'}>
+                      {isOpenNow
+                        ? 'Open now (standard hours)'
+                        : 'Currently outside standard hours'}
+                    </span>
                   </p>
                 </div>
                 <span className="text-[12px] font-medium text-[#f3ede2] tabular-nums">
@@ -133,6 +196,7 @@ export function VisitSection() {
                 aria-label="Store opening hours by day"
               >
                 {DAYS_OF_WEEK.map((day) => {
+                  const isToday = day === today;
                   const isActive = day === selectedDay;
                   return (
                     <button
@@ -140,23 +204,49 @@ export function VisitSection() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      aria-current={isToday ? 'date' : undefined}
                       onClick={() => setSelectedDay(day)}
-                      className={`flex w-full cursor-pointer items-center justify-between px-4 py-3 text-[13px] transition-colors ${
-                        isActive
-                          ? 'bg-[rgba(216,195,154,0.12)] text-[#f3ede2]'
-                          : 'bg-transparent text-[#a69e90] hover:bg-[rgba(243,237,226,0.04)] hover:text-[#f3ede2]'
+                      className={`flex w-full cursor-pointer items-center justify-between border-l-2 px-4 py-3 text-[13px] transition-colors ${
+                        isToday
+                          ? 'border-l-[#d8c39a] bg-[rgba(216,195,154,0.14)] text-[#f3ede2]'
+                          : isActive
+                          ? 'border-l-[rgba(216,195,154,0.5)] bg-[rgba(243,237,226,0.06)] text-[#f3ede2]'
+                          : 'border-l-transparent bg-transparent text-[#a69e90] hover:bg-[rgba(243,237,226,0.04)] hover:text-[#f3ede2]'
                       }`}
                     >
-                      <span className={isActive ? 'font-medium text-[#d8c39a]' : ''}>{day}</span>
-                      <span className="tabular-nums">{BRAND.hoursLabel}</span>
+                      <span className="inline-flex items-center gap-2.5">
+                        <span
+                          className={
+                            isToday
+                              ? 'font-semibold text-[#d8c39a]'
+                              : isActive
+                              ? 'font-medium text-[#f3ede2]'
+                              : ''
+                          }
+                        >
+                          {day}
+                        </span>
+                        {isToday && (
+                          <span className="border border-[rgba(216,195,154,0.55)] bg-[#d8c39a] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#0b0b0c]">
+                            Today
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className={`tabular-nums ${
+                          isToday ? 'font-medium text-[#f3ede2]' : ''
+                        }`}
+                      >
+                        {BRAND.hoursLabel}
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
               <p className="mt-4 text-[12px] leading-relaxed text-[#a69e90]">
-                {BRAND.hoursNote} Standard schedule listed; please call ahead on holidays to
-                confirm availability.
+                {BRAND.hoursNote} Status shown is based on your device&apos;s local clock against
+                standard hours; please call ahead on holidays to confirm availability.
               </p>
             </div>
           </div>

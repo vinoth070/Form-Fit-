@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Ruler, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 export interface LightboxItem {
@@ -15,6 +15,7 @@ interface ImageLightboxProps {
   onChangeIndex: (next: number) => void;
   onClose: () => void;
   kickerPrefix?: string;
+  onOpenSizeGuide?: () => void;
 }
 
 export function ImageLightbox({
@@ -23,6 +24,7 @@ export function ImageLightbox({
   onChangeIndex,
   onClose,
   kickerPrefix,
+  onOpenSizeGuide,
 }: ImageLightboxProps) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -90,6 +92,18 @@ export function ImageLightbox({
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          {onOpenSizeGuide && (
+            <button
+              type="button"
+              onClick={onOpenSizeGuide}
+              aria-label="Open size and fit guide"
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[rgba(216,195,154,0.42)] px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#d8c39a] transition-colors hover:border-[#d8c39a] hover:bg-[rgba(216,195,154,0.12)]"
+            >
+              <Ruler size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span className="hidden sm:inline">Size Guide</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setZoomed((z) => !z)}

@@ -1,28 +1,28 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Ruler, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { COLLECTION_IMAGES, type CollectionImage } from '../data/brand';
+import type { SizeGuideTab } from './SizeFitGuideModal';
 
 const HELIX_SUBSET = COLLECTION_IMAGES.slice(0, 10);
 
-export function CollectionGallery() {
+interface CollectionGalleryProps {
+  onOpenSizeGuide: (tab?: SizeGuideTab) => void;
+}
+
+export function CollectionGallery({ onOpenSizeGuide }: CollectionGalleryProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [helixOffset, setHelixOffset] = useState(0);
   const [manualOffset, setManualOffset] = useState(0);
-  const [revealedIds, setRevealedIds] = useState<Set<number>>(new Set());
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const helixWrapRef = useRef<HTMLDivElement | null>(null);
-  const itemRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const touchStartX = useRef<number | null>(null);
 
   // Scroll-linked helix rotation (respects prefers-reduced-motion)
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    if (reduced) {
-      setRevealedIds(new Set(COLLECTION_IMAGES.map((i) => i.id)));
-      return;
-    }
+    if (reduced) return;
 
     let raf = 0;
     const updateHelix = () => {
@@ -48,36 +48,6 @@ export function CollectionGallery() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
-
-  // Staggered reveal observer for editorial archive cards
-  useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    if (reduced) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        setRevealedIds((prev) => {
-          let changed = false;
-          const next = new Set(prev);
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const id = Number((entry.target as HTMLElement).dataset.galleryId);
-              if (id && !next.has(id)) {
-                next.add(id);
-                changed = true;
-              }
-              io.unobserve(entry.target);
-            }
-          });
-          return changed ? next : prev;
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
-    );
-
-    itemRefs.current.forEach((el) => io.observe(el));
-    return () => io.disconnect();
   }, []);
 
   const openLightbox = useCallback((idx: number) => {
@@ -137,9 +107,23 @@ export function CollectionGallery() {
               view it full screen.
             </p>
           </div>
-          <p className="m-0 text-[12px] tracking-[0.14em] text-[#a69e90] tabular-nums">
-            {String(COLLECTION_IMAGES.length).padStart(2, '0')} photographs
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#discover"
+              className="btn-outline-luxury inline-flex min-h-[42px] items-center gap-2 px-5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors"
+            >
+              <span>Browse by Category</span>
+              <ArrowUpRight size={14} strokeWidth={1.6} aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              onClick={() => onOpenSizeGuide('shirts')}
+              className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 border border-[rgba(216,195,154,0.34)] bg-transparent px-5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#d8c39a] transition-colors hover:border-[#d8c39a] hover:bg-[rgba(216,195,154,0.08)]"
+            >
+              <Ruler size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span>Size &amp; Fit Guide</span>
+            </button>
+          </div>
         </div>
 
         {/* Distinctive Scroll-Driven 3D Helix Sequence */}
@@ -210,59 +194,6 @@ export function CollectionGallery() {
             </div>
           </div>
         </div>
-
-        {/* Full 18-Image Editorial Archive Grid with Curtain Reveals */}
-        <div className="mt-16 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
-          {COLLECTION_IMAGES.map((item, idx) => {
-            const isRevealed = revealedIds.has(item.id);
-            const aspectClass =
-              item.aspect === 'square'
-                ? 'aspect-square'
-                : item.aspect === 'tall'
-                ? 'aspect-[3/4]'
-                : 'aspect-[4/5]';
-            const staggerMs = (idx % 3) * 90;
-
-            return (
-              <button
-                key={item.id}
-                ref={(el) => {
-                  if (el) itemRefs.current.set(item.id, el);
-                  else itemRefs.current.delete(item.id);
-                }}
-                data-gallery-id={item.id}
-                type="button"
-                onClick={() => openLightbox(idx)}
-                className="group flex cursor-pointer flex-col border-0 bg-transparent p-0 text-left"
-                aria-label={`View ${item.alt}`}
-              >
-                <div
-                  className={`reveal-curtain relative w-full overflow-hidden border border-[rgba(243,237,226,0.09)] bg-[#141417] ${aspectClass} ${
-                    isRevealed ? 'is-visible' : ''
-                  }`}
-                  style={{ transitionDelay: `${staggerMs}ms` }}
-                >
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <div className="mt-3 flex items-baseline justify-between border-b border-[rgba(243,237,226,0.09)] pb-2">
-                  <span className="text-[12px] font-medium tracking-[0.04em] text-[#f3ede2] transition-colors group-hover:text-[#d8c39a]">
-                    {item.label}
-                  </span>
-                  <span className="text-[11px] tracking-[0.14em] text-[#a69e90] tabular-nums">
-                    {String(item.id).padStart(2, '0')}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {/* Accessible Full-Screen Image Lightbox */}
@@ -286,20 +217,36 @@ export function CollectionGallery() {
             touchStartX.current = null;
           }}
         >
-          <div className="mb-4 flex w-full max-w-[1040px] items-center justify-between">
-            <p className="m-0 text-[12px] uppercase tracking-[0.18em] text-[#d8c39a] tabular-nums">
+          <div className="mb-4 flex w-full max-w-[1040px] items-center justify-between gap-3">
+            <p className="m-0 min-w-0 truncate text-[12px] uppercase tracking-[0.18em] text-[#d8c39a] tabular-nums">
               {String(lightboxIdx + 1).padStart(2, '0')} /{' '}
               {String(COLLECTION_IMAGES.length).padStart(2, '0')} · {activeImage.label}
             </p>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={closeLightbox}
-              aria-label="Close image viewer"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[rgba(243,237,226,0.28)] text-[#f3ede2] transition-colors hover:border-[#d8c39a] hover:text-[#d8c39a]"
-            >
-              <X size={18} strokeWidth={1.6} />
-            </button>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const isBottomOnly =
+                    activeImage.categories.includes('TROUSERS') &&
+                    !activeImage.categories.includes('SHIRTS');
+                  onOpenSizeGuide(isBottomOnly ? 'bottoms' : 'shirts');
+                }}
+                aria-label="Open size and fit guide"
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-[rgba(216,195,154,0.42)] px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#d8c39a] transition-colors hover:border-[#d8c39a] hover:bg-[rgba(216,195,154,0.12)]"
+              >
+                <Ruler size={15} strokeWidth={1.6} aria-hidden="true" />
+                <span className="hidden sm:inline">Size Guide</span>
+              </button>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close image viewer"
+                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[rgba(243,237,226,0.28)] text-[#f3ede2] transition-colors hover:border-[#d8c39a] hover:text-[#d8c39a]"
+              >
+                <X size={18} strokeWidth={1.6} />
+              </button>
+            </div>
           </div>
 
           <div className="relative flex w-full max-w-[1040px] flex-1 items-center justify-center gap-3 sm:gap-6">

@@ -854,9 +854,7 @@ class RunwaySection extends HTMLElement implements RunwayElementApi {
     const figClone = sourceFig?.cloneNode(true) as HTMLElement | undefined;
     if (!figClone) return;
     figClone.querySelector('[data-rw-zoom]')?.remove();
-    figClone.querySelectorAll<HTMLButtonElement>('[data-rw-pin]').forEach((pin) => {
-      pin.tabIndex = 0;
-    });
+    figClone.querySelector('.rw__pins')?.remove();
     const img = figClone.querySelector('img');
     if (img) {
       img.loading = 'eager';
@@ -866,8 +864,71 @@ class RunwaySection extends HTMLElement implements RunwayElementApi {
     if (shadowClone) wrap.appendChild(shadowClone);
     wrap.appendChild(figClone);
 
+    // Build clean outfit breakdown alongside the model (no misleading 1/2/3 pins)
+    const breakdown = document.createElement('div');
+    breakdown.className = 'rw__lb-breakdown';
+    const activePanel = this.panels[this.index];
+    const sourceCards = activePanel
+      ? Array.from(activePanel.querySelectorAll<HTMLElement>('.rw__item'))
+      : [];
+
+    if (sourceCards.length > 0) {
+      const heading = document.createElement('p');
+      heading.className = 'rw__lb-breakdown-title';
+      heading.textContent = 'Outfit Breakdown';
+      breakdown.appendChild(heading);
+
+      const list = document.createElement('div');
+      list.className = 'rw__lb-breakdown-list';
+      sourceCards.forEach((card) => {
+        const pieceBtn = document.createElement('button');
+        pieceBtn.type = 'button';
+        pieceBtn.className = 'rw__lb-piece';
+        pieceBtn.dataset.rwDetail = '';
+        pieceBtn.dataset.rwCard = card.dataset.rwCard || '1';
+
+        const thumbSrc = card.querySelector('img')?.getAttribute('src') || '';
+        const catText = card.querySelector('.rw__type')?.textContent || '';
+        const nameText = card.querySelector('.rw__name')?.textContent || '';
+        const descText = card.querySelector('.rw__desc-short')?.textContent || '';
+
+        if (thumbSrc) {
+          const thumbWrap = document.createElement('span');
+          thumbWrap.className = 'rw__lb-piece-thumb';
+          const thumbImg = document.createElement('img');
+          thumbImg.src = thumbSrc;
+          thumbImg.alt = nameText;
+          thumbImg.referrerPolicy = 'no-referrer';
+          thumbWrap.appendChild(thumbImg);
+          pieceBtn.appendChild(thumbWrap);
+        }
+
+        const copy = document.createElement('span');
+        copy.className = 'rw__lb-piece-copy';
+        const catEl = document.createElement('span');
+        catEl.className = 'rw__lb-piece-cat';
+        catEl.textContent = catText;
+        const nameEl = document.createElement('span');
+        nameEl.className = 'rw__lb-piece-name';
+        nameEl.textContent = nameText;
+        const descEl = document.createElement('span');
+        descEl.className = 'rw__lb-piece-desc';
+        descEl.textContent = descText;
+        copy.appendChild(catEl);
+        copy.appendChild(nameEl);
+        copy.appendChild(descEl);
+        pieceBtn.appendChild(copy);
+
+        list.appendChild(pieceBtn);
+      });
+      breakdown.appendChild(list);
+    }
+
     this.lbStage.innerHTML = '';
     this.lbStage.appendChild(wrap);
+    if (sourceCards.length > 0) {
+      this.lbStage.appendChild(breakdown);
+    }
     this.sizePopupModel();
 
     if (this.lbKicker) {

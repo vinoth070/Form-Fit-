@@ -16,6 +16,8 @@ import { hasIntroPlayedThisSession, IntroOverlay } from './components/IntroOverl
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PieceDetailModal } from './components/PieceDetailModal';
 import { RunwaySectionHost } from './components/RunwaySectionHost';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { SizeFitGuideModal, type SizeGuideTab } from './components/SizeFitGuideModal';
 import { StoreExperienceSection } from './components/StoreExperienceSection';
 import { TypographicStory } from './components/TypographicStory';
 import { VisitSection } from './components/VisitSection';
@@ -24,7 +26,14 @@ import type { DiscoveryCategory, RunwayPiece } from './data/brand';
 export default function App() {
   const [introDone, setIntroDone] = useState<boolean>(() => hasIntroPlayedThisSession());
   const [selectedPiece, setSelectedPiece] = useState<RunwayPiece | null>(null);
-  const [activeCategory, setActiveCategory] = useState<DiscoveryCategory>('All');
+  const [activeCategory, setActiveCategory] = useState<DiscoveryCategory>('ALL LOOKS');
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [sizeGuideTab, setSizeGuideTab] = useState<SizeGuideTab>('shirts');
+
+  const openSizeGuide = useCallback((tab: SizeGuideTab = 'shirts') => {
+    setSizeGuideTab(tab);
+    setSizeGuideOpen(true);
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
@@ -51,16 +60,21 @@ export default function App() {
         className="transition-opacity duration-500"
       >
         <Header />
+        {introDone && <ScrollProgressBar />}
 
         <main>
-          <RunwaySectionHost onSelectPiece={setSelectedPiece} />
+          <RunwaySectionHost
+            onSelectPiece={setSelectedPiece}
+            onOpenSizeGuide={() => openSizeGuide('shirts')}
+          />
           <TypographicStory />
           <FeaturedCollections onSelectCategory={setActiveCategory} />
           <FashionDiscoverySection
             activeCategory={activeCategory}
             onCategoryChange={setActiveCategory}
+            onOpenSizeGuide={openSizeGuide}
           />
-          <CollectionGallery />
+          <CollectionGallery onOpenSizeGuide={openSizeGuide} />
           <HorizontalArrivals />
           <EditorialShowcaseSection />
           <AccessoriesSection />
@@ -81,6 +95,13 @@ export default function App() {
       <PieceDetailModal
         piece={selectedPiece}
         onClose={() => setSelectedPiece(null)}
+        onOpenSizeGuide={openSizeGuide}
+      />
+
+      <SizeFitGuideModal
+        open={sizeGuideOpen}
+        initialTab={sizeGuideTab}
+        onClose={() => setSizeGuideOpen(false)}
       />
     </div>
   );

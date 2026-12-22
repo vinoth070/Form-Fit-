@@ -1,13 +1,19 @@
-import { X } from 'lucide-react';
+import { Ruler, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { BRAND, type RunwayPiece } from '../data/brand';
+import type { SizeGuideTab } from './SizeFitGuideModal';
 
 interface PieceDetailModalProps {
   piece: RunwayPiece | null;
   onClose: () => void;
+  onOpenSizeGuide: (tab?: SizeGuideTab) => void;
 }
 
-export function PieceDetailModal({ piece, onClose }: PieceDetailModalProps) {
+export function PieceDetailModal({
+  piece,
+  onClose,
+  onOpenSizeGuide,
+}: PieceDetailModalProps) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -24,7 +30,7 @@ export function PieceDetailModal({ piece, onClose }: PieceDetailModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/82 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="piece-modal-title"
@@ -32,7 +38,7 @@ export function PieceDetailModal({ piece, onClose }: PieceDetailModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative grid w-full max-w-[680px] grid-cols-1 overflow-hidden border border-[rgba(216,195,154,0.28)] bg-[#101012] sm:grid-cols-[260px_1fr]">
+      <div className="relative grid w-full max-w-[700px] grid-cols-1 overflow-hidden border border-[rgba(216,195,154,0.28)] bg-[#101012] sm:grid-cols-[260px_1fr]">
         <div className="relative flex aspect-square items-center justify-center bg-[#18181b] p-6 sm:aspect-auto">
           <img
             src={piece.image}
@@ -40,9 +46,6 @@ export function PieceDetailModal({ piece, onClose }: PieceDetailModalProps) {
             className="max-h-[260px] w-full object-contain"
             referrerPolicy="no-referrer"
           />
-          <span className="absolute left-4 top-4 text-[11px] font-medium tracking-[0.18em] text-[#d8c39a] tabular-nums">
-            0{piece.pinNumber}
-          </span>
         </div>
 
         <div className="flex flex-col justify-between gap-6 p-7 sm:p-8">
@@ -78,7 +81,18 @@ export function PieceDetailModal({ piece, onClose }: PieceDetailModalProps) {
             </p>
           </div>
 
-          <div className="border-t border-[rgba(243,237,226,0.12)] pt-5">
+          <div className="space-y-4 border-t border-[rgba(243,237,226,0.12)] pt-5">
+            <button
+              type="button"
+              onClick={() => {
+                const isFootwear = piece.category.toLowerCase().includes('foot');
+                onOpenSizeGuide(isFootwear ? 'footwear' : 'shirts');
+              }}
+              className="btn-outline-luxury inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 px-4 text-[12px] font-medium uppercase tracking-[0.1em] transition-colors"
+            >
+              <Ruler size={15} strokeWidth={1.6} aria-hidden="true" />
+              <span>Size &amp; Fit Guide</span>
+            </button>
             <p className="m-0 text-[12px] leading-relaxed text-[#a69e90]">
               Styling reference only. Visit {BRAND.name} in Tiruppur to explore in-store
               garments and current seasonal pieces.

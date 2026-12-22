@@ -400,20 +400,28 @@ export const RUNWAY_LOOKS: RunwayLook[] = [
 ];
 
 export type DiscoveryCategory =
-  | 'All'
-  | 'Outfit Sets'
-  | 'Solid Shirts'
-  | 'Printed & Embroidered'
-  | 'Trousers'
-  | 'Half-Zip & Traditional';
+  | 'ALL LOOKS'
+  | 'FORMAL WEAR'
+  | 'CASUAL WEAR'
+  | 'PARTY WEAR'
+  | 'SHIRTS'
+  | 'TROUSERS'
+  | 'JEANS'
+  | 'ETHNIC / TRADITIONAL WEAR'
+  | 'TRENDING STYLES'
+  | 'NEW ARRIVALS';
 
 export const DISCOVERY_CATEGORIES: DiscoveryCategory[] = [
-  'All',
-  'Outfit Sets',
-  'Solid Shirts',
-  'Printed & Embroidered',
-  'Trousers',
-  'Half-Zip & Traditional',
+  'ALL LOOKS',
+  'FORMAL WEAR',
+  'CASUAL WEAR',
+  'PARTY WEAR',
+  'SHIRTS',
+  'TROUSERS',
+  'JEANS',
+  'ETHNIC / TRADITIONAL WEAR',
+  'TRENDING STYLES',
+  'NEW ARRIVALS',
 ];
 
 export interface CollectionImage {
@@ -421,7 +429,7 @@ export interface CollectionImage {
   src: string;
   alt: string;
   label: string;
-  categories: Exclude<DiscoveryCategory, 'All'>[];
+  categories: Exclude<DiscoveryCategory, 'ALL LOOKS'>[];
   fabricNote: string;
   aspect: 'portrait' | 'square' | 'tall';
 }
@@ -432,7 +440,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.33_PM_cafaee01.jpeg',
     alt: 'White button-down shirt paired with olive drawstring trousers',
     label: 'Ivory Shirt & Olive Trousers',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'TROUSERS'],
     fabricNote: 'Crisp white weave balanced with earth-tone drawstring trousers.',
     aspect: 'portrait',
   },
@@ -441,7 +449,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.34_PM_0c099377.jpeg',
     alt: 'Black button-down shirt paired with sage green drawstring trousers',
     label: 'Obsidian Shirt & Sage Trousers',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'TROUSERS'],
     fabricNote: 'Relaxed black collar styled over muted sage utility pants.',
     aspect: 'square',
   },
@@ -450,7 +458,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.35_PM_436343d1.jpeg',
     alt: 'Espresso brown long-sleeve shirt paired with cream denim',
     label: 'Espresso Shirt & Cream Denim',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'JEANS'],
     fabricNote: 'Deep chocolate tone paired with warm off-white denim.',
     aspect: 'portrait',
   },
@@ -459,7 +467,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.35_PM__1__2e707c63.jpeg',
     alt: 'Deep navy long-sleeve shirt paired with cream denim',
     label: 'Midnight Navy & Cream Denim',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'JEANS'],
     fabricNote: 'Dark structured button-down contrasted with clean ivory denim.',
     aspect: 'tall',
   },
@@ -468,7 +476,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.36_PM_2225b1f3.jpeg',
     alt: 'Pleated tailored trousers in brown, cream, and dark charcoal',
     label: 'Pleated Trousers Trio',
-    categories: ['Trousers'],
+    categories: ['FORMAL WEAR', 'TROUSERS'],
     fabricNote: 'Front-pleated tailored silhouettes across warm earth and ivory neutrals.',
     aspect: 'square',
   },
@@ -477,7 +485,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.37_PM_0fbcb83e.jpeg',
     alt: 'Maroon floral-embroidered shirt paired with beige drawstring trousers',
     label: 'Wine Embroidered Set',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['PARTY WEAR', 'SHIRTS', 'TROUSERS'],
     fabricNote: 'Delicate botanical chest embroidery on rich maroon with sand trousers.',
     aspect: 'portrait',
   },
@@ -486,7 +494,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.38_PM_35d82df6.jpeg',
     alt: 'Striped script graphic shirt paired with mid-wash blue denim',
     label: 'Striped Edit & Blue Denim',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'JEANS'],
     fabricNote: 'Vertical pinstriped statement shirt over classic washed denim.',
     aspect: 'portrait',
   },
@@ -495,7 +503,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.38_PM__1__3d37e99f.jpeg',
     alt: 'Light blue windowpane check shirt paired with ivory denim',
     label: 'Sky Check & Ivory Denim',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'JEANS'],
     fabricNote: 'Soft woven blue-and-cream check paired with bright off-white bottoms.',
     aspect: 'tall',
   },
@@ -504,7 +512,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.39_PM_6450f960.jpeg',
     alt: 'Ivory and navy botanical scenic printed long-sleeve shirt',
     label: 'Indigo Scenic Print Shirt',
-    categories: ['Printed & Embroidered'],
+    categories: ['PARTY WEAR', 'SHIRTS', 'NEW ARRIVALS'],
     fabricNote: 'All-over indigo illustration finished with a geometric border hem.',
     aspect: 'square',
   },
@@ -513,7 +521,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.40_PM_d3f931b9.jpeg',
     alt: 'Half-zip collared sweatshirts in red, black, and white',
     label: 'Motorsport Half-Zip Trio',
-    categories: ['Half-Zip & Traditional'],
+    categories: ['CASUAL WEAR', 'TRENDING STYLES', 'NEW ARRIVALS'],
     fabricNote: 'Structured zip-collar pullovers shown in crimson, black, and ivory.',
     aspect: 'portrait',
   },
@@ -522,7 +530,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.41_PM_6321af82.jpeg',
     alt: 'Black paisley border shirt paired with white tailored trousers and black boots',
     label: 'Noir Paisley Evening Edit',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['FORMAL WEAR', 'PARTY WEAR', 'SHIRTS', 'TROUSERS', 'TRENDING STYLES', 'NEW ARRIVALS'],
     fabricNote: 'Botanical border detail balanced with crisp white side-adjuster trousers.',
     aspect: 'square',
   },
@@ -531,7 +539,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.41_PM__1__36323060.jpeg',
     alt: 'Dark brown button-down shirt paired with white and gold-border veshti',
     label: 'Festive Brown & Gold Veshti',
-    categories: ['Half-Zip & Traditional', 'Solid Shirts'],
+    categories: ['SHIRTS', 'ETHNIC / TRADITIONAL WEAR', 'NEW ARRIVALS'],
     fabricNote: 'Rich espresso shirt styled with a traditional gold-bordered white veshti.',
     aspect: 'portrait',
   },
@@ -540,7 +548,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.42_PM_cf73ee87.jpeg',
     alt: 'Black shirt with gold ginkgo leaf print, beige tailored trousers, and loafers',
     label: 'Gold Ginkgo Evening Look',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['FORMAL WEAR', 'PARTY WEAR', 'SHIRTS', 'TROUSERS', 'TRENDING STYLES', 'NEW ARRIVALS'],
     fabricNote: 'Metallic gold motif over matte black paired with sand tailored trousers.',
     aspect: 'tall',
   },
@@ -549,7 +557,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.43_PM_add45656.jpeg',
     alt: 'Black corduroy textured shirt paired with white drawstring trousers',
     label: 'Corduroy Noir & White',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'TROUSERS', 'NEW ARRIVALS'],
     fabricNote: 'Fine-ribbed dark texture contrasting softly with pure white trousers.',
     aspect: 'portrait',
   },
@@ -558,7 +566,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.44_PM_82ee75e7.jpeg',
     alt: 'Earth-tone abstract marble printed shirt with white pleated trousers and black boots',
     label: 'Marble Earth & Ivory Set',
-    categories: ['Outfit Sets', 'Printed & Embroidered'],
+    categories: ['FORMAL WEAR', 'PARTY WEAR', 'SHIRTS', 'TROUSERS', 'TRENDING STYLES', 'NEW ARRIVALS'],
     fabricNote: 'Fluid bronze-and-onyx pattern grounded by crisp wide pleated trousers.',
     aspect: 'square',
   },
@@ -567,7 +575,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.44_PM__1__5cae2024.jpeg',
     alt: 'Royal blue button-down shirt paired with ivory denim',
     label: 'Cobalt Shirt & Ivory Denim',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'JEANS', 'NEW ARRIVALS'],
     fabricNote: 'Sharp royal-blue oxford paired with clean off-white five-pocket denim.',
     aspect: 'portrait',
   },
@@ -576,7 +584,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.45_PM_bd8c47c7.jpeg',
     alt: 'Deep burgundy button-down shirt paired with off-white drawstring trousers',
     label: 'Burgundy & Chalk Trousers',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'TROUSERS', 'NEW ARRIVALS'],
     fabricNote: 'Saturated oxblood collar paired effortlessly with light linen-weave pants.',
     aspect: 'square',
   },
@@ -585,7 +593,7 @@ export const COLLECTION_IMAGES: CollectionImage[] = [
     src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_12.45.46_PM_b27b18dc.jpeg',
     alt: 'Classic black button-down shirt paired with white drawstring trousers',
     label: 'Monochrome Black & White',
-    categories: ['Outfit Sets', 'Solid Shirts'],
+    categories: ['CASUAL WEAR', 'SHIRTS', 'TROUSERS', 'NEW ARRIVALS'],
     fabricNote: 'Timeless black-and-white contrast tailored for sharp everyday poise.',
     aspect: 'portrait',
   },
@@ -635,37 +643,37 @@ export interface FeaturedCollectionCard {
   title: string;
   subtitle: string;
   imageId: number;
-  category: Exclude<DiscoveryCategory, 'All'>;
+  category: Exclude<DiscoveryCategory, 'ALL LOOKS'>;
 }
 
 export const FEATURED_COLLECTIONS: FeaturedCollectionCard[] = [
   {
     id: 'evening-prints',
-    title: 'Statement Prints',
+    title: 'Party & Evening',
     subtitle: 'Botanical, paisley, and metallic accents',
     imageId: 11,
-    category: 'Printed & Embroidered',
+    category: 'PARTY WEAR',
   },
   {
     id: 'classic-solids',
-    title: 'Essential Solids',
+    title: 'Casual Essentials',
     subtitle: 'Sharp button-downs in monochrome and earth tones',
     imageId: 18,
-    category: 'Solid Shirts',
+    category: 'CASUAL WEAR',
   },
   {
     id: 'tailored-bottoms',
-    title: 'Pleated Trousers',
+    title: 'Tailored Trousers',
     subtitle: 'Structured warm-neutral foundations',
     imageId: 5,
-    category: 'Trousers',
+    category: 'TROUSERS',
   },
   {
     id: 'festive-casual',
-    title: 'Half-Zip & Festive',
-    subtitle: 'Weekend pullovers and traditional veshti pairings',
-    imageId: 10,
-    category: 'Half-Zip & Traditional',
+    title: 'Ethnic & Festive',
+    subtitle: 'Traditional gold-bordered veshti pairing',
+    imageId: 12,
+    category: 'ETHNIC / TRADITIONAL WEAR',
   },
 ];
 

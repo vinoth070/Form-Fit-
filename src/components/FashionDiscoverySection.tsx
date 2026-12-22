@@ -1,4 +1,4 @@
-import { Expand } from 'lucide-react';
+import { Expand, Ruler } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   COLLECTION_IMAGES,
@@ -7,10 +7,12 @@ import {
 } from '../data/brand';
 import { ImageLightbox, type LightboxItem } from './ImageLightbox';
 import { ProgressiveImage } from './ProgressiveImage';
+import type { SizeGuideTab } from './SizeFitGuideModal';
 
 interface FashionDiscoverySectionProps {
   activeCategory: DiscoveryCategory;
   onCategoryChange: (cat: DiscoveryCategory) => void;
+  onOpenSizeGuide: (tab?: SizeGuideTab) => void;
 }
 
 const TRENDING_IDS = [13, 11, 15, 10];
@@ -18,14 +20,15 @@ const TRENDING_IDS = [13, 11, 15, 10];
 export function FashionDiscoverySection({
   activeCategory,
   onCategoryChange,
+  onOpenSizeGuide,
 }: FashionDiscoverySectionProps) {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [trendingLightboxIdx, setTrendingLightboxIdx] = useState<number | null>(null);
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'All') return COLLECTION_IMAGES;
+    if (activeCategory === 'ALL LOOKS') return COLLECTION_IMAGES;
     return COLLECTION_IMAGES.filter((item) =>
-      item.categories.includes(activeCategory as Exclude<DiscoveryCategory, 'All'>)
+      item.categories.includes(activeCategory as Exclude<DiscoveryCategory, 'ALL LOOKS'>)
     );
   }, [activeCategory]);
 
@@ -138,19 +141,41 @@ export function FashionDiscoverySection({
               </p>
             </div>
 
-            <p className="m-0 text-[12px] tracking-[0.14em] text-[#a69e90] tabular-nums">
-              Showing {String(filtered.length).padStart(2, '0')} looks
-            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  const defaultTab: SizeGuideTab =
+                    activeCategory === 'TROUSERS' || activeCategory === 'JEANS'
+                      ? 'bottoms'
+                      : 'shirts';
+                  onOpenSizeGuide(defaultTab);
+                }}
+                className="btn-outline-luxury inline-flex min-h-[42px] cursor-pointer items-center gap-2 px-5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors"
+              >
+                <Ruler size={15} strokeWidth={1.6} aria-hidden="true" />
+                <span>Size &amp; Fit Guide</span>
+              </button>
+              <p className="m-0 text-[12px] tracking-[0.14em] text-[#a69e90] tabular-nums">
+                Showing {String(filtered.length).padStart(2, '0')} looks
+              </p>
+            </div>
           </div>
 
-          {/* Category Navigation Tabs */}
+          {/* Large Prominent Category Buttons */}
           <div
             role="tablist"
             aria-label="Filter clothing gallery by category"
-            className="flex flex-wrap gap-2 border-b border-[rgba(243,237,226,0.12)] pb-6"
+            className="flex flex-wrap gap-2.5 border-b border-[rgba(243,237,226,0.12)] pb-7 sm:gap-3"
           >
             {DISCOVERY_CATEGORIES.map((category) => {
               const active = category === activeCategory;
+              const count =
+                category === 'ALL LOOKS'
+                  ? COLLECTION_IMAGES.length
+                  : COLLECTION_IMAGES.filter((item) =>
+                      item.categories.includes(category as Exclude<DiscoveryCategory, 'ALL LOOKS'>)
+                    ).length;
               return (
                 <button
                   key={category}
@@ -161,17 +186,34 @@ export function FashionDiscoverySection({
                     onCategoryChange(category);
                     setLightboxIdx(null);
                   }}
-                  className={`cursor-pointer border px-4 py-2.5 text-[12px] font-medium tracking-[0.06em] transition-all duration-300 ${
+                  className={`inline-flex min-h-[48px] cursor-pointer items-center gap-2.5 border px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.1em] transition-all duration-300 sm:text-[13px] ${
                     active
                       ? 'border-[#d8c39a] bg-[#d8c39a] text-[#0b0b0c]'
-                      : 'border-[rgba(243,237,226,0.18)] bg-transparent text-[#d4cec3] hover:border-[#d8c39a] hover:text-[#d8c39a]'
+                      : 'border-[rgba(243,237,226,0.2)] bg-[#111114] text-[#f3ede2] hover:border-[#d8c39a] hover:text-[#d8c39a]'
                   }`}
                 >
-                  {category}
+                  <span>{category}</span>
+                  <span
+                    className={`text-[10px] font-medium tabular-nums ${
+                      active ? 'text-[#0b0b0c]/75' : 'text-[#a69e90]'
+                    }`}
+                  >
+                    {String(count).padStart(2, '0')}
+                  </span>
                 </button>
               );
             })}
           </div>
+
+          {activeCategory === 'TRENDING STYLES' && (
+            <p
+              role="note"
+              className="mt-5 border-l-2 border-[#d8c39a] bg-[#121215] px-4 py-3 text-[12.5px] leading-relaxed text-[#a69e90]"
+            >
+              Editorial showcase — selected highlights from our uploaded FORM &amp; FIT photography
+              in Tiruppur. This is a curated visual selection, not live sales data or inventory.
+            </p>
+          )}
 
           {/* Animated Filtered Grid */}
           <div
@@ -214,6 +256,32 @@ export function FashionDiscoverySection({
               </button>
             ))}
           </div>
+
+          {/* Explore More quick jump */}
+          <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[rgba(243,237,226,0.1)] pt-8 sm:flex-row sm:items-center">
+            <p className="m-0 text-[11px] font-medium uppercase tracking-[0.2em] text-[#d8c39a]">
+              Explore More Categories
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {DISCOVERY_CATEGORIES.filter((c) => c !== activeCategory)
+                .slice(0, 4)
+                .map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      onCategoryChange(cat);
+                      document.getElementById('discover-heading')?.scrollIntoView({
+                        behavior: 'smooth',
+                      });
+                    }}
+                    className="cursor-pointer border border-[rgba(243,237,226,0.16)] bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-[#d4cec3] transition-colors hover:border-[#d8c39a] hover:text-[#d8c39a]"
+                  >
+                    {cat}
+                  </button>
+                ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -223,6 +291,11 @@ export function FashionDiscoverySection({
         onChangeIndex={setLightboxIdx}
         onClose={() => setLightboxIdx(null)}
         kickerPrefix={activeCategory}
+        onOpenSizeGuide={() => {
+          const defaultTab: SizeGuideTab =
+            activeCategory === 'TROUSERS' || activeCategory === 'JEANS' ? 'bottoms' : 'shirts';
+          onOpenSizeGuide(defaultTab);
+        }}
       />
 
       <ImageLightbox
@@ -231,6 +304,7 @@ export function FashionDiscoverySection({
         onChangeIndex={setTrendingLightboxIdx}
         onClose={() => setTrendingLightboxIdx(null)}
         kickerPrefix="Trending Styles"
+        onOpenSizeGuide={() => onOpenSizeGuide('shirts')}
       />
     </section>
   );
